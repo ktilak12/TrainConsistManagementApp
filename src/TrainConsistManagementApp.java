@@ -1,28 +1,47 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
-public class TrainConsistUC6 {
+// Bogie class (Custom Object)
+class Bogie {
+    String name;
+    int capacity;
+
+    // Constructor
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    // toString() for easy printing
+    @Override
+    public String toString() {
+        return name + " (Capacity: " + capacity + ")";
+    }
+}
+
+public class TrainConsistUC7 {
 
     public static void main(String[] args) {
 
-        // Step 1: Create HashMap for bogie-capacity mapping
-        HashMap<String, Integer> bogieCapacity = new HashMap<>();
+        // Step 1: Create list of bogies
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Step 2: Insert bogie capacities using put()
-        bogieCapacity.put("Sleeper", 72);
-        bogieCapacity.put("AC Chair", 78);
-        bogieCapacity.put("First Class", 24);
+        // Step 2: Add bogies
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 78));
+        bogies.add(new Bogie("First Class", 24));
 
-        // Step 3: Display mapping
-        System.out.println("=== Bogie Capacity Details ===");
+        // Step 3: Sort using Comparator (by capacity)
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
 
-        // Step 4: Iterate using entrySet()
-        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
-            System.out.println("Bogie: " + entry.getKey() +
-                    " | Capacity: " + entry.getValue());
+        // Step 4: Display sorted bogies
+        System.out.println("=== Passenger Bogies Sorted by Capacity ===");
+        for (Bogie b : bogies) {
+            System.out.println(b);
         }
 
         // Program continues...
-        System.out.println("\nCapacity mapping completed successfully.");
+        System.out.println("\nSorting completed successfully.");
     }
 }
