@@ -1,24 +1,40 @@
-import java.util.Arrays;
+import java.util.Scanner;
 
-public class TrainConsistUC17 {
+public class TrainConsistUC18 {
 
     public static void main(String[] args) {
 
-        // Step 1: Create array of bogie type names
-        String[] bogieTypes = {"Sleeper", "AC Chair", "First Class", "Cargo", "Guard"};
+        // Step 1: Create array of bogie IDs (unsorted)
+        String[] bogieIds = {"B101", "A205", "C309", "D410", "E512"};
 
-        // Before sorting
-        System.out.println("=== Before Sorting ===");
-        System.out.println(Arrays.toString(bogieTypes));
+        Scanner scanner = new Scanner(System.in);
 
-        // Step 2: Sort using Arrays.sort()
-        Arrays.sort(bogieTypes);
+        // Step 2: Take input for search key
+        System.out.print("Enter Bogie ID to search: ");
+        String searchKey = scanner.nextLine();
 
-        // Step 3: Display sorted result
-        System.out.println("\n=== After Sorting (Alphabetical) ===");
-        System.out.println(Arrays.toString(bogieTypes));
+        boolean found = false;
+
+        // Step 3: Linear Search (sequential traversal)
+        for (String id : bogieIds) {
+
+            // Step 4: Compare using equals()
+            if (id.equals(searchKey)) {
+                found = true;
+                break; // Early termination
+            }
+        }
+
+        // Step 5: Display result
+        if (found) {
+            System.out.println("Bogie ID found in the train ✅");
+        } else {
+            System.out.println("Bogie ID NOT found ❌");
+        }
 
         // Program continues...
-        System.out.println("\nSorting completed successfully.");
+        System.out.println("\nSearch completed.");
+
+        scanner.close();
     }
 }
