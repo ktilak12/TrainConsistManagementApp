@@ -1,49 +1,51 @@
-import java.util.Arrays;
-import java.util.Scanner;
+import java.util.ArrayList;
+import java.util.List;
 
-public class TrainConsistUC19 {
+public class TrainConsistUC20 {
 
     public static void main(String[] args) {
 
-        // Step 1: Create sorted array of bogie IDs
-        String[] bogieIds = {"A101", "B205", "C309", "D410", "E512"};
+        // Step 1: Create bogie list (try empty and non-empty cases)
+        List<String> bogieIds = new ArrayList<>();
 
-        Scanner scanner = new Scanner(System.in);
+        // Uncomment below to test non-empty case
+        // bogieIds.add("A101");
+        // bogieIds.add("B205");
 
-        // Step 2: Take input
-        System.out.print("Enter Bogie ID to search: ");
-        String key = scanner.nextLine();
+        String searchKey = "A101";
 
-        int low = 0;
-        int high = bogieIds.length - 1;
+        try {
+            searchBogie(bogieIds, searchKey);
+        } catch (IllegalStateException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        System.out.println("\nProgram continues safely...");
+    }
+
+    // Step 2: Search method with validation
+    public static void searchBogie(List<String> bogieIds, String key) {
+
+        // 🔴 Fail-Fast Validation
+        if (bogieIds.isEmpty()) {
+            throw new IllegalStateException("Train has no bogies. Cannot perform search.");
+        }
+
+        // Step 3: Perform search (Linear Search example)
         boolean found = false;
 
-        // Step 3: Binary Search
-        while (low <= high) {
-
-            int mid = (low + high) / 2;
-
-            // Step 4: Compare using compareTo()
-            int result = bogieIds[mid].compareTo(key);
-
-            if (result == 0) {
-                System.out.println("Bogie ID found at index: " + mid + " ✅");
+        for (String id : bogieIds) {
+            if (id.equals(key)) {
                 found = true;
                 break;
-            } else if (result < 0) {
-                low = mid + 1; // Search right half
-            } else {
-                high = mid - 1; // Search left half
             }
         }
 
-        // Step 5: Result if not found
-        if (!found) {
-            System.out.println("Bogie ID NOT found ❌");
+        // Step 4: Display result
+        if (found) {
+            System.out.println("Bogie found ✅");
+        } else {
+            System.out.println("Bogie not found ❌");
         }
-
-        System.out.println("\nSearch completed.");
-
-        scanner.close();
     }
 }
