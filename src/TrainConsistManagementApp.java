@@ -1,23 +1,28 @@
-import java.util.LinkedHashSet;
+import java.util.HashMap;
+import java.util.Map;
 
-public class TrainConsistUC5 {
+public class TrainConsistUC6 {
 
     public static void main(String[] args) {
 
-        // Create LinkedHashSet to maintain order + uniqueness
-        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
+        // Step 1: Create HashMap for bogie-capacity mapping
+        HashMap<String, Integer> bogieCapacity = new HashMap<>();
 
-        // Adding bogies
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // Step 2: Insert bogie capacities using put()
+        bogieCapacity.put("Sleeper", 72);
+        bogieCapacity.put("AC Chair", 78);
+        bogieCapacity.put("First Class", 24);
 
-        // Attempt to add duplicate
-        trainFormation.add("Sleeper"); // Duplicate (will be ignored)
+        // Step 3: Display mapping
+        System.out.println("=== Bogie Capacity Details ===");
 
-        // Display final formation
-        System.out.println("=== Train Formation (Ordered & Unique) ===");
-        System.out.println(trainFormation);
+        // Step 4: Iterate using entrySet()
+        for (Map.Entry<String, Integer> entry : bogieCapacity.entrySet()) {
+            System.out.println("Bogie: " + entry.getKey() +
+                    " | Capacity: " + entry.getValue());
+        }
+
+        // Program continues...
+        System.out.println("\nCapacity mapping completed successfully.");
     }
 }
