@@ -1,50 +1,60 @@
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
-// Goods Bogie class
-class GoodsBogie {
-    String type;   // Rectangular / Cylindrical
-    String cargo;  // Coal / Petroleum / etc.
+// Reusing Bogie class
+class Bogie {
+    String name;
+    int capacity;
 
-    public GoodsBogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
-    }
-
-    @Override
-    public String toString() {
-        return type + " Bogie carrying " + cargo;
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
     }
 }
 
-public class TrainConsistUC12 {
+public class TrainConsistUC13 {
 
     public static void main(String[] args) {
 
-        // Step 1: Create list of goods bogies
-        List<GoodsBogie> bogies = new ArrayList<>();
-        bogies.add(new GoodsBogie("Rectangular", "Coal"));
-        bogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
-        bogies.add(new GoodsBogie("Rectangular", "Grain"));
-        bogies.add(new GoodsBogie("Cylindrical", "Petroleum")); // valid
+        // Step 1: Create a large list of bogies
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Step 2: Validate safety rules using allMatch()
-        boolean isSafe = bogies.stream()
-                .allMatch(b ->
-                        // Rule: Cylindrical bogie → only Petroleum allowed
-                        !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum")
-                );
-
-        // Step 3: Display result
-        System.out.println("=== Train Safety Check ===");
-
-        for (GoodsBogie b : bogies) {
-            System.out.println(b);
+        for (int i = 0; i < 100000; i++) {
+            bogies.add(new Bogie("Sleeper", 72));
+            bogies.add(new Bogie("AC Chair", 78));
+            bogies.add(new Bogie("First Class", 24));
         }
 
-        System.out.println("\nSafety Status: " + (isSafe ? "SAFE ✅" : "NOT SAFE ❌"));
+        // ---------------- LOOP-BASED FILTERING ----------------
+        long startLoop = System.nanoTime();
+
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 60) {
+                loopResult.add(b);
+            }
+        }
+
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
+
+        // ---------------- STREAM-BASED FILTERING ----------------
+        long startStream = System.nanoTime();
+
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
+
+        // Step 4: Display results
+        System.out.println("=== Performance Comparison ===");
+        System.out.println("Loop Time (nanoseconds): " + loopTime);
+        System.out.println("Stream Time (nanoseconds): " + streamTime);
 
         // Program continues...
-        System.out.println("\nValidation completed.");
+        System.out.println("\nBenchmark completed.");
     }
 }
