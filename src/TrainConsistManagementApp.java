@@ -1,56 +1,43 @@
-// Step 1: Custom Runtime Exception
-class CargoSafetyException extends RuntimeException {
-    public CargoSafetyException(String message) {
-        super(message);
-    }
-}
-
-// Step 2: Goods Bogie class
-class GoodsBogie {
-    String type;   // Rectangular / Cylindrical
-    String cargo;
-
-    public GoodsBogie(String type) {
-        this.type = type;
-    }
-
-    // Step 3: Method to assign cargo with validation
-    public void assignCargo(String cargo) {
-        try {
-            // Rule: Rectangular bogie cannot carry Petroleum
-            if (type.equals("Rectangular") && cargo.equals("Petroleum")) {
-                throw new CargoSafetyException("Unsafe! Petroleum cannot be loaded in Rectangular bogie.");
-            }
-
-            this.cargo = cargo;
-            System.out.println("Cargo assigned successfully: " + type + " → " + cargo);
-
-        } catch (CargoSafetyException e) {
-            System.out.println("Error: " + e.getMessage());
-
-        } finally {
-            System.out.println("Assignment attempt completed.\n");
-        }
-    }
-}
-
-// Main class
-public class TrainConsistUC15 {
+public class TrainConsistUC16 {
 
     public static void main(String[] args) {
 
-        System.out.println("=== Cargo Assignment System ===\n");
+        // Step 1: Create array of capacities
+        int[] capacities = {72, 78, 24, 60, 90};
 
-        // Step 4: Create bogies
-        GoodsBogie b1 = new GoodsBogie("Rectangular");
-        GoodsBogie b2 = new GoodsBogie("Cylindrical");
+        System.out.println("=== Before Sorting ===");
+        printArray(capacities);
 
-        // Step 5: Assign cargo
-        b1.assignCargo("Coal");        // Valid
-        b1.assignCargo("Petroleum");   // Invalid (exception)
-        b2.assignCargo("Petroleum");   // Valid
+        // Step 2: Bubble Sort logic
+        int n = capacities.length;
 
-        // Program continues safely
-        System.out.println("Program continues without crashing.");
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+
+                // Step 3: Compare adjacent elements
+                if (capacities[j] > capacities[j + 1]) {
+
+                    // Step 4: Swap
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+
+        // Step 5: Display sorted array
+        System.out.println("\n=== After Sorting (Ascending) ===");
+        printArray(capacities);
+
+        // Program continues...
+        System.out.println("\nSorting completed successfully.");
+    }
+
+    // Utility method to print array
+    public static void printArray(int[] arr) {
+        for (int value : arr) {
+            System.out.print(value + " ");
+        }
+        System.out.println();
     }
 }
